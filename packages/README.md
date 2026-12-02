@@ -105,3 +105,13 @@ ROLE[] = ('admin' | 'billing' | 'member')
 ## Criando pacote de autenticação
 
 Nesta aula, foi abordado o processo de criação de um pacote para definir permissões em uma aplicação. O instrutor explicou a importância de compartilhar essa parte entre o front-end e o back-end, destacando a necessidade de definir as permissões nos arquivos de código da aplicação. Foram detalhados os passos para criar o pacote, configurar dependências internas, como eslint e prettier, e ajustar as configurações do TypeScript. Ao final, o foco foi na organização dos arquivos TypeScript dentro do pacote para facilitar a importação em projetos React e Node.
+
+## CASL
+
+### Introdução
+
+Uso da biblioteca CASL para autorização em aplicações JavaScript, tanto no backend quanto no frontend. Explicamos como definir permissões para entidades da aplicação, como usuários podem interagir com elas e como adicionar condições específicas. Destacamos a importância de manter as regras de negócio no backend e mostra como o CASL facilita a definição de permissões de forma semântica. Também mencionamos a lógica padrão de negar tudo e a integração com a sintaxe do MongoDB para condições.
+
+### Criando as primeiras permissões
+
+Nesta aula, começamos a escrever as primeiras permissões usando a sintaxe do CASL. Definimos ações como manage e invite, e subjects como user e all. A entidade "all" representa permissões em todas as entidades, enquanto "manage" representa todas as permissões. Criamos permissões usando "can" e "cannot", definindo o que os usuários podem ou não fazer. Exportamos as permissões e testamos em uma aplicação Node, preparando o terreno para controlar roles.
