@@ -2,5 +2,3 @@ packages:
   - "apps/*"
   - "packages/*"
   - "config/*"
-allowBuilds:
-  esbuild: set this to true or false
