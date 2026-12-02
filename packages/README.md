@@ -115,3 +115,7 @@ Uso da biblioteca CASL para autorização em aplicações JavaScript, tanto no b
 ### Criando as primeiras permissões
 
 Nesta aula, começamos a escrever as primeiras permissões usando a sintaxe do CASL. Definimos ações como manage e invite, e subjects como user e all. A entidade "all" representa permissões em todas as entidades, enquanto "manage" representa todas as permissões. Criamos permissões usando "can" e "cannot", definindo o que os usuários podem ou não fazer. Exportamos as permissões e testamos em uma aplicação Node, preparando o terreno para controlar roles.
+
+### Permissões por cargos
+
+Nesta aula, foi abordado como configurar permissões diferentes para cada cargo de usuário, utilizando o TypeScript e o CASL. Foi criado um arquivo chamado permissions.ts, onde foram definidas as permissões para os cargos de admin e membro. Foi explicado como tipar as funções e como definir as permissões com base nos cargos dos usuários. Ao final, foi demonstrado como verificar as permissões de um usuário com base em seu cargo, permitindo um controle mais granular das permissões.
