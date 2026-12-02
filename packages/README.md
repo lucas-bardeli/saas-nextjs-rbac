@@ -119,3 +119,7 @@ Nesta aula, começamos a escrever as primeiras permissões usando a sintaxe do C
 ### Permissões por cargos
 
 Nesta aula, foi abordado como configurar permissões diferentes para cada cargo de usuário, utilizando o TypeScript e o CASL. Foi criado um arquivo chamado permissions.ts, onde foram definidas as permissões para os cargos de admin e membro. Foi explicado como tipar as funções e como definir as permissões com base nos cargos dos usuários. Ao final, foi demonstrado como verificar as permissões de um usuário com base em seu cargo, permitindo um controle mais granular das permissões.
+
+### Otimizando a tipagem das permissões
+
+Nesta aula, melhoramos as permissões e tipagem antes de escrever o restante das permissões. Utilizamos a biblioteca Zod para tornar a tipagem mais legível e semântica. Exploramos conceitos como tuplas e unions para definir os tipos de permissões de forma mais precisa. Além disso, introduzimos o uso de literais do Zod para especificar valores específicos. Também abordamos a criação de roles e subjects, e organizamos as permissões de forma mais estruturada. Ao final, as permissões foram tipadas e validadas com sucesso.
