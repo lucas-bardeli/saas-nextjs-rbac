@@ -1,125 +1,62 @@
-# SaaS multi-tenant & RBAC
+# Pacotes compartilhados
 
-Neste resumo, discutimos a importância de entender conceitos como SaaS (Software as a Service) e RBAC (Role Based Authorization Control) antes de desenvolver um aplicativo. Exploramos as diferenças entre single-tenant e multi-tenant, destacando que multi-tenant não necessariamente significa múltiplos subdomínios. Abordamos a estratégia de permissões, comparando RBAC e ABAC (Attribute Based Authorization Control), e sugerimos manter as permissões e cargos do SaaS no código, simplificando o banco de dados. O projeto abordado ajudará a entender como lidar com permissões no código e no banco de dados.
+Os diretórios em `packages/` contêm código reutilizável pelas aplicações do monorepo. Atualmente, o pacote implementado é `@saas/auth`, responsável pelas regras de autorização.
 
-SaaS = Software as a Service
+## `@saas/auth`
 
-## Single Tenant vc Multi Tenant
+O pacote centraliza as roles, os tipos de recurso (subjects), os modelos validados com Zod e as regras CASL. A API consome o pacote por meio da dependência `workspace:*`, e outras aplicações poderão reutilizar as mesmas regras.
 
-### Single
+### Como as permissões estão organizadas
 
-Um software que é utilizado por **UMA** empresa.
+- `src/roles.ts` define as roles aceitas: `ADMIN`, `MEMBER` e `BILLING`.
+- `src/subjects/` define as ações e os recursos que podem ser verificados, como `Project`, `Organization`, `User`, `Invite` e `Billing`.
+- `src/models/` valida os dados usados nas regras, incluindo usuário, projeto e organização.
+- `src/permissions.ts` associa uma função de permissões a cada role. As regras podem depender do usuário e dos atributos do recurso.
+- `src/index.ts` monta a ability com `defineAbilityFor(user)`, usando o `__typename` para reconhecer o tipo de um recurso. Também exporta tipos e schemas de modelos para os consumidores.
 
-- (delphi/java)
-- PDV
-- Cópias ZIP
-- TeamViewer
-- Instalação Manual
+CASL oferece uma forma comum de declarar permissões (`can` e `cannot`) e consultá-las com `ability.can(...)`. As regras são negadas por padrão quando nenhuma permissão corresponde. No estado atual, por exemplo, `MEMBER` pode consultar e criar projetos, mas só pode atualizar ou excluir projetos cujo `ownerId` corresponda ao seu próprio ID. `ADMIN` tem permissões amplas, com exceções e condições para operações em organizações; `BILLING` pode gerenciar recursos de cobrança.
 
-Infraestrutura única para cliente
-
-### Multi
-
-Um software que é usado por mais de uma empresa com a mesma infraestutura
-
-Multi Tenant **NÃO QUER DIZER**:
-
-- Multi subdomínios. ["empresa1.app.com", "empresa2.app.com"].
-- Um banco por empresa. A grande maioria dos SaaS que são Multi Tenant não usam um banco por empresa.
-
-Ah não ser que sejam:
-
-1. Público (Governo);
-2. LGPD / Contrato individual (Itaú);
-
-Estratégia de subdomínios: **Páginas públicas**.
-
-## Autorização
-
-`RBAC`- Role Base Authorization Control
-
-Role:
-
-- Admin
-- Billing
-- Developer
-- Member
-
-`ABAC` - Attribute Based Authorization Control
-
-- Admin pode editar um projeto
-- Membro pode editar o **título** de um projeto
-
-## Banco de Dados
-
-```(Aqui será um mermaid)
----------
-| Users |
----------
-- roleId
-
----------
-| Roles |
----------
-- admin
-- billing
-- member
-
----------------
-| Permissions |
----------------
-- roleId
-```
-
-> O usuário deveria poder criar novas roles?
-
-```(Aqui será um mermaid)
----------
-| Teams |
----------
-
----------
-| Users |
----------
-
----------------
-| Membership |
----------------
-- userId
-- teamId
-```
+Exemplo de uso na API:
 
 ```ts
-ROLE[] = ('admin' | 'billing' | 'member')
+import { defineAbilityFor, projectSchema } from "@saas/auth";
+
+const ability = defineAbilityFor({ id: "user-id", role: "MEMBER" });
+const project = projectSchema.parse({
+  id: "project-id",
+  ownerId: "user-id",
+});
+
+console.log(ability.can("delete", project));
 ```
 
-`permissions.ts`
+O pacote define autorização, não autenticação: o consumidor precisa obter e validar a identidade do usuário antes de chamar `defineAbilityFor`. A decisão deve ser aplicada no backend; verificações na interface servem apenas para adaptar a experiência do usuário.
 
-```ts
-{
-  'admin': ['create_project', 'delete_project', ...],
-  'member': ['view_project', ...],
-}
+### Tenancy e escopo atual
+
+Single-tenant normalmente dedica uma instância a um cliente; multi-tenant atende diferentes organizações na mesma aplicação e precisa separar corretamente os dados e operações por organização. Isso não depende de usar subdomínios diferentes nem exige, por si só, um banco de dados por organização.
+
+O projeto está sendo preparado para um SaaS multi-tenant, mas ainda não implementa autenticação, persistência de organizações, associação de usuários a organizações nem isolamento completo dos dados. Existem modelos e regras de autorização para alguns recursos; isso, sozinho, não constitui uma implementação completa de multi-tenancy.
+
+Como direção de modelagem para uma etapa futura, a role pode pertencer à associação do usuário com a organização, em vez de ser uma propriedade global do usuário:
+
+```mermaid
+flowchart
+    Users[Users] --- Membership[Membership]
+    Organizations[Organizations] --- Membership
+    Membership --- MembershipInfo["userId<br/>organizationId<br/>role"]
 ```
 
-## Criando pacote de autenticação
+Esse diagrama é conceitual e ainda não corresponde a tabelas ou relações implementadas no projeto. A decisão sobre roles configuráveis e seu armazenamento será documentada quando a persistência for adicionada.
 
-Nesta aula, foi abordado o processo de criação de um pacote para definir permissões em uma aplicação. O instrutor explicou a importância de compartilhar essa parte entre o front-end e o back-end, destacando a necessidade de definir as permissões nos arquivos de código da aplicação. Foram detalhados os passos para criar o pacote, configurar dependências internas, como eslint e prettier, e ajustar as configurações do TypeScript. Ao final, o foco foi na organização dos arquivos TypeScript dentro do pacote para facilitar a importação em projetos React e Node.
+### Executar a demonstração
 
-## CASL
+Na raiz do repositório, execute:
 
-### Introdução
+```bash
+pnpm --filter @saas/api dev
+```
 
-Uso da biblioteca CASL para autorização em aplicações JavaScript, tanto no backend quanto no frontend. Explicamos como definir permissões para entidades da aplicação, como usuários podem interagir com elas e como adicionar condições específicas. Destacamos a importância de manter as regras de negócio no backend e mostra como o CASL facilita a definição de permissões de forma semântica. Também mencionamos a lógica padrão de negar tudo e a integração com a sintaxe do MongoDB para condições.
+O script `dev` da API usa `tsx watch` para executar `apps/api/src/index.ts`, que importa `@saas/auth` e imprime os resultados de algumas verificações de permissão.
 
-### Criando as primeiras permissões
-
-Nesta aula, começamos a escrever as primeiras permissões usando a sintaxe do CASL. Definimos ações como manage e invite, e subjects como user e all. A entidade "all" representa permissões em todas as entidades, enquanto "manage" representa todas as permissões. Criamos permissões usando "can" e "cannot", definindo o que os usuários podem ou não fazer. Exportamos as permissões e testamos em uma aplicação Node, preparando o terreno para controlar roles.
-
-### Permissões por cargos
-
-Nesta aula, foi abordado como configurar permissões diferentes para cada cargo de usuário, utilizando o TypeScript e o CASL. Foi criado um arquivo chamado permissions.ts, onde foram definidas as permissões para os cargos de admin e membro. Foi explicado como tipar as funções e como definir as permissões com base nos cargos dos usuários. Ao final, foi demonstrado como verificar as permissões de um usuário com base em seu cargo, permitindo um controle mais granular das permissões.
-
-### Otimizando a tipagem das permissões
-
-Nesta aula, melhoramos as permissões e tipagem antes de escrever o restante das permissões. Utilizamos a biblioteca Zod para tornar a tipagem mais legível e semântica. Exploramos conceitos como tuplas e unions para definir os tipos de permissões de forma mais precisa. Além disso, introduzimos o uso de literais do Zod para especificar valores específicos. Também abordamos a criação de roles e subjects, e organizamos as permissões de forma mais estruturada. Ao final, as permissões foram tipadas e validadas com sucesso.
+As configurações de lint, formatação e TypeScript usadas pelos pacotes estão descritas em [`../config/README.md`](../config/README.md).
