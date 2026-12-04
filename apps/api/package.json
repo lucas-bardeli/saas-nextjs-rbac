@@ -6,6 +6,7 @@
   },
   "dependencies": {
     "@fastify/cors": "^11.4.3",
+    "@prisma/client": "7.10.1",
     "@saas/auth": "workspace:*",
     "fastify": "^5.12.8",
     "fastify-type-provider-zod": "^7.0.0",
@@ -16,6 +17,7 @@
     "@saas/prettier": "workspace:*",
     "@saas/tsconfig": "workspace:*",
     "@types/node": "^26.6.11",
+    "prisma": "7.10.1",
     "tsx": "^4.23.15"
   },
   "prettier": "@saas/prettier",
