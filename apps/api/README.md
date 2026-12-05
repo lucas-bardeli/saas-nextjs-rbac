@@ -90,6 +90,10 @@ Nesse módulo você irá criar toda a aplicação back-end com Fastify. Setup do
 
 Criamos uma estrutura básica para uma API em Fastify. Configuramos o servidor, instalamos o Fastify e o Fastify Type Provider Zod para validação de dados. Configuramos o Cores para permitir acesso de qualquer front-end e o Zod para validação e serialização de dados. Criamos a rota de criação de uma nova conta com validação de dados usando Zod. Organizamos as rotas em módulos e testamos a API com o servidor rodando.
 
+### Setup do Swagger
+
+Nesta aula, começamos a trabalhar na documentação da API usando o FastFi Swagger para gerar a especificação OpenAPI automaticamente com base no schema. Instalamos o FastFi Swagger e o FastFi Swagger-UI para visualizar a documentação da API. A documentação mostra a rota de criação de conta com detalhes do request body e do schema. A integração com o Zod facilita a criação da documentação. Agora podemos continuar criando a documentação conforme adicionamos mais rotas à nossa aplicação.
+
 ## Setup do banco de dados
 
 Nesta aula, configuramos um banco de dados utilizando Prisma como ORM. Instalamos o Prisma, criamos um arquivo docker-compose.yml para configurar um banco de dados Postgres, definimos a estrutura do banco de dados com tabelas como usuário, convite, membro, organização e projeto. Também criamos relacionamentos entre as tabelas e índices únicos para garantir integridade dos dados. Por fim, executamos as migrações para criar a estrutura do banco de dados. O foco foi na estrutura do banco de dados, não no Prisma em si.
