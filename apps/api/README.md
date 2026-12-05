@@ -94,6 +94,10 @@ Criamos uma estrutura básica para uma API em Fastify. Configuramos o servidor, 
 
 Nesta aula, configuramos um banco de dados utilizando Prisma como ORM. Instalamos o Prisma, criamos um arquivo docker-compose.yml para configurar um banco de dados Postgres, definimos a estrutura do banco de dados com tabelas como usuário, convite, membro, organização e projeto. Também criamos relacionamentos entre as tabelas e índices únicos para garantir integridade dos dados. Por fim, executamos as migrações para criar a estrutura do banco de dados. O foco foi na estrutura do banco de dados, não no Prisma em si.
 
+### Criando seed do banco de dados
+
+Nesta aula abordamos a criação de um seed para pré-popular um banco de dados com dados fictícios usando o Prisma Client e o Faker. É explicado a importância de ter dados pré-existentes para facilitar os testes das funcionalidades, especialmente as relacionadas às permissões. São criados usuários com diferentes roles, organizações e projetos de forma automatizada. O seed é executado e verificado no Prisma Studio para garantir que os dados foram inseridos corretamente.
+
 ## Rotas da API
 
 ### Rota cadastro de usuário
