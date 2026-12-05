@@ -86,8 +86,16 @@ Roles & permissions.
 
 ## Setup do app com Fastify
 
+Nesse módulo você irá criar toda a aplicação back-end com Fastify. Setup do banco de dados, documentação com Swagger, desenvolvimento de todas as rotas, middleware de autenticação e OAuth com Github são os principais pontos desse módulo.
+
 Criamos uma estrutura básica para uma API em Fastify. Configuramos o servidor, instalamos o Fastify e o Fastify Type Provider Zod para validação de dados. Configuramos o Cores para permitir acesso de qualquer front-end e o Zod para validação e serialização de dados. Criamos a rota de criação de uma nova conta com validação de dados usando Zod. Organizamos as rotas em módulos e testamos a API com o servidor rodando.
 
 ## Setup do banco de dados
 
 Nesta aula, configuramos um banco de dados utilizando Prisma como ORM. Instalamos o Prisma, criamos um arquivo docker-compose.yml para configurar um banco de dados Postgres, definimos a estrutura do banco de dados com tabelas como usuário, convite, membro, organização e projeto. Também criamos relacionamentos entre as tabelas e índices únicos para garantir integridade dos dados. Por fim, executamos as migrações para criar a estrutura do banco de dados. O foco foi na estrutura do banco de dados, não no Prisma em si.
+
+## Rotas da API
+
+### Rota cadastro de usuário
+
+Nesta aula, é abordado o processo de criação de conta de usuário em uma aplicação utilizando Prisma. São detalhados passos como a conexão com o Prisma Client, a verificação de dados do usuário, a utilização do bcrypt.js para fazer o hash das senhas, e a criação do usuário no banco de dados. Também é mencionada a importância de definir corretamente o número de rounds para o hash das senhas, visando a segurança da aplicação. Ao final, é destacada a importância de testar a rota de criação de conta e verificar os resultados no banco de dados.
