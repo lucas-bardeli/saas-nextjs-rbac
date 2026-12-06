@@ -107,3 +107,7 @@ Nesta aula abordamos a criação de um seed para pré-popular um banco de dados 
 ### Rota cadastro de usuário
 
 Nesta aula, é abordado o processo de criação de conta de usuário em uma aplicação utilizando Prisma. São detalhados passos como a conexão com o Prisma Client, a verificação de dados do usuário, a utilização do bcrypt.js para fazer o hash das senhas, e a criação do usuário no banco de dados. Também é mencionada a importância de definir corretamente o número de rounds para o hash das senhas, visando a segurança da aplicação. Ao final, é destacada a importância de testar a rota de criação de conta e verificar os resultados no banco de dados.
+
+#### Associação automática via e-mail
+
+Neste trecho da aula, é abordada a implementação de uma funcionalidade em uma rota de criação de conta. Quando um usuário se cadastra com um e-mail de uma organização específica, ele é automaticamente associado a essa organização, se a opção correspondente estiver ativada. O instrutor demonstra como realizar essa associação verificando o domínio do e-mail do usuário e criando um relacionamento entre o usuário e a organização no banco de dados. Ao final, é feita uma demonstração prática dessa funcionalidade.
