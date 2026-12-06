@@ -111,3 +111,7 @@ Nesta aula, é abordado o processo de criação de conta de usuário em uma apli
 #### Associação automática via e-mail
 
 Neste trecho da aula, é abordada a implementação de uma funcionalidade em uma rota de criação de conta. Quando um usuário se cadastra com um e-mail de uma organização específica, ele é automaticamente associado a essa organização, se a opção correspondente estiver ativada. O instrutor demonstra como realizar essa associação verificando o domínio do e-mail do usuário e criando um relacionamento entre o usuário e a organização no banco de dados. Ao final, é feita uma demonstração prática dessa funcionalidade.
+
+### Autenticação via senha
+
+Nesta aula, é abordado o processo de autenticação com senha em uma aplicação, utilizando o Fastify. Mostrando como autenticar um usuário com senha ou GitHub, verificar as credenciais, gerar um token JWT e configurar o FastifyJWT.
