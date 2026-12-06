@@ -115,3 +115,7 @@ Neste trecho da aula, é abordada a implementação de uma funcionalidade em uma
 ### Autenticação via senha
 
 Nesta aula, é abordado o processo de autenticação com senha em uma aplicação, utilizando o Fastify. Mostrando como autenticar um usuário com senha ou GitHub, verificar as credenciais, gerar um token JWT e configurar o FastifyJWT.
+
+### Perfil do usuário logado
+
+Neste trecho, foi abordado o processo de documentação de rotas no Swagger, detalhando as respostas esperadas, como o status 201 e 400. Além disso, foi mencionada a criação de uma rota para retornar o perfil do usuário logado, utilizando autenticação via JWT e tipagem de resposta. A importância da seleção de dados relevantes para o front-end e a documentação detalhada para facilitar o desenvolvimento foram destacadas. A tipagem foi ressaltada como uma ferramenta útil na prevenção de erros.

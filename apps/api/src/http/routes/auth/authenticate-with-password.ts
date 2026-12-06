@@ -2,7 +2,7 @@ import { prisma } from "@/lib/prisma";
 import { compare } from "bcryptjs";
 import { FastifyInstance } from "fastify";
 import { ZodTypeProvider } from "fastify-type-provider-zod";
-import z, { email } from "zod";
+import z from "zod";
 
 export async function authenticateWithPassword(app: FastifyInstance) {
   app.withTypeProvider<ZodTypeProvider>().post(
@@ -15,6 +15,14 @@ export async function authenticateWithPassword(app: FastifyInstance) {
           email: z.email(),
           password: z.string(),
         }),
+        response: {
+          400: z.object({
+            message: z.string(),
+          }),
+          201: z.object({
+            token: z.string(),
+          }),
+        },
       },
     },
     async (request, reply) => {
@@ -29,11 +37,9 @@ export async function authenticateWithPassword(app: FastifyInstance) {
       }
 
       if (userFromEmail.passwordHash === null) {
-        return reply
-          .status(400)
-          .send({
-            message: "User does not have a password, use social login.",
-          });
+        return reply.status(400).send({
+          message: "User does not have a password, use social login.",
+        });
       }
 
       const isPasswordValid = await compare(
