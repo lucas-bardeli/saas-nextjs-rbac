@@ -94,6 +94,10 @@ Criamos uma estrutura básica para uma API em Fastify. Configuramos o servidor, 
 
 Nesta aula, começamos a trabalhar na documentação da API usando o FastFi Swagger para gerar a especificação OpenAPI automaticamente com base no schema. Instalamos o FastFi Swagger e o FastFi Swagger-UI para visualizar a documentação da API. A documentação mostra a rota de criação de conta com detalhes do request body e do schema. A integração com o Zod facilita a criação da documentação. Agora podemos continuar criando a documentação conforme adicionamos mais rotas à nossa aplicação.
 
+### Error Handling no Fastify
+
+Nessa aula abordamos a importância do tratamento de erros em uma API, destacando a padronização das mensagens de erro e a criação de classes de erro personalizadas. O instrutor demonstra a criação de classes como BadRequestError e UnauthorizedError, além de um ErrorHandler para lidar com diferentes tipos de erros. A aula também inclui a implementação e teste desses conceitos na API, visando garantir a consistência e segurança das respostas da aplicação.
+
 ## Setup do banco de dados
 
 Nesta aula, configuramos um banco de dados utilizando Prisma como ORM. Instalamos o Prisma, criamos um arquivo docker-compose.yml para configurar um banco de dados Postgres, definimos a estrutura do banco de dados com tabelas como usuário, convite, membro, organização e projeto. Também criamos relacionamentos entre as tabelas e índices únicos para garantir integridade dos dados. Por fim, executamos as migrações para criar a estrutura do banco de dados. O foco foi na estrutura do banco de dados, não no Prisma em si.
