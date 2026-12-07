@@ -127,3 +127,7 @@ Neste trecho, foi abordado o processo de documentação de rotas no Swagger, det
 ### Criando middleware de autenticação
 
 Nesta aula, criamos um middleware de autenticação no Fastify para validar se o usuário está logado e obter informações do usuário. Foi explicado como adicionar lógica de autenticação em rotas, estendendo a interface FastifyRequest para incluir novos métodos. Foi destacada a importância do escopo no Fastify e como usar o FastifyPlugin para aplicar plugins em toda a aplicação. Com o middleware de autenticação configurado, podemos prosseguir com as demais rotas do projeto.
+
+### Troca de senha
+
+Nesta aula, foi desenvolvida a rota RequestPasswordRecover para permitir que usuários solicitem recuperação de senha. Foi explicado o processo de criação do token de recuperação e como realizar o reset da senha. A importância de manter a resposta da rota sempre como sucesso, independentemente da existência do usuário, foi destacada para proteger a privacidade dos dados. O instrutor demonstrou o funcionamento das rotas no Swagger, exemplificando o processo de recuperação e reset de senha.
