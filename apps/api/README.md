@@ -123,3 +123,7 @@ Nesta aula, é abordado o processo de autenticação com senha em uma aplicaçã
 ### Perfil do usuário logado
 
 Neste trecho, foi abordado o processo de documentação de rotas no Swagger, detalhando as respostas esperadas, como o status 201 e 400. Além disso, foi mencionada a criação de uma rota para retornar o perfil do usuário logado, utilizando autenticação via JWT e tipagem de resposta. A importância da seleção de dados relevantes para o front-end e a documentação detalhada para facilitar o desenvolvimento foram destacadas. A tipagem foi ressaltada como uma ferramenta útil na prevenção de erros.
+
+### Criando middleware de autenticação
+
+Nesta aula, criamos um middleware de autenticação no Fastify para validar se o usuário está logado e obter informações do usuário. Foi explicado como adicionar lógica de autenticação em rotas, estendendo a interface FastifyRequest para incluir novos métodos. Foi destacada a importância do escopo no Fastify e como usar o FastifyPlugin para aplicar plugins em toda a aplicação. Com o middleware de autenticação configurado, podemos prosseguir com as demais rotas do projeto.
