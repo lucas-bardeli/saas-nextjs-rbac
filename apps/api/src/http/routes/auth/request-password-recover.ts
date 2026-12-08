@@ -9,7 +9,7 @@ export async function requestPasswordRecover(app: FastifyInstance) {
     {
       schema: {
         tags: ["auth"],
-        summary: "Get authenticated user profile",
+        summary: "Request password recovery",
         body: z.object({
           email: z.email(),
         }),

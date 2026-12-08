@@ -131,3 +131,9 @@ Nesta aula, criamos um middleware de autenticação no Fastify para validar se o
 ### Troca de senha
 
 Nesta aula, foi desenvolvida a rota RequestPasswordRecover para permitir que usuários solicitem recuperação de senha. Foi explicado o processo de criação do token de recuperação e como realizar o reset da senha. A importância de manter a resposta da rota sempre como sucesso, independentemente da existência do usuário, foi destacada para proteger a privacidade dos dados. O instrutor demonstrou o funcionamento das rotas no Swagger, exemplificando o processo de recuperação e reset de senha.
+
+### Fluxo de OAuth com GitHub
+
+Nesta aula, vamos abordar a autenticação com o GitHub em um projeto, seguindo o fluxo padrão do GitHub. Vamos criar um aplicativo de autorização no GitHub, obtendo o client ID e o redirect URI. Ao clicar em "Logar com GitHub" no front-end, o usuário será redirecionado para uma URL específica. O processo envolve trocar um código por um access token, permitindo acessar informações do usuário. Vamos construir essa funcionalidade, focando no processo do back-end.
+
+[https://docs.github.com/pt/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps](Autorizar aplicativos OAuth - GitHub Docs)
