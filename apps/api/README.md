@@ -136,4 +136,8 @@ Nesta aula, foi desenvolvida a rota RequestPasswordRecover para permitir que usu
 
 Nesta aula, vamos abordar a autenticação com o GitHub em um projeto, seguindo o fluxo padrão do GitHub. Vamos criar um aplicativo de autorização no GitHub, obtendo o client ID e o redirect URI. Ao clicar em "Logar com GitHub" no front-end, o usuário será redirecionado para uma URL específica. O processo envolve trocar um código por um access token, permitindo acessar informações do usuário. Vamos construir essa funcionalidade, focando no processo do back-end.
 
-[https://docs.github.com/pt/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps](Autorizar aplicativos OAuth - GitHub Docs)
+[Autorizar aplicativos OAuth - GitHub Docs](https://docs.github.com/pt/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps)
+
+### Criação de organização
+
+Neste trecho da aula, foi abordada a criação de uma nova rota para a aplicação, envolvendo a parte de CRUD (Create, Read, Update, Delete) e permissões. Foi criada a rota de criação de uma organização, com validação de dados utilizando o Zod, autenticação do usuário, verificação de duplicidade de domínio e associação do usuário como administrador da organização criada. Ao final, foi demonstrado o teste da rota no Swagger, mostrando a criação bem-sucedida da organização no banco de dados.
