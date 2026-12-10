@@ -145,3 +145,7 @@ Neste trecho da aula, foi abordada a criação de uma nova rota para a aplicaç�
 ### Obtendo Afiliação
 
 Neste trecho da aula, foi abordado a criação de rotas que exigem permissões de usuário. Foi explicado como determinar as permissões do usuário com base na role, utilizando o slug da organização ao invés do ID para facilitar a identificação na URL. Foi demonstrado o desenvolvimento de um método para obter informações de associação de um usuário com uma organização, considerando as permissões do usuário. Além disso, foi mostrado como retornar os dados da associação em uma rota específica.
+
+### Listagem e detalhe da organização
+
+Nesta aula, são desenvolvidas as últimas duas rotas do projeto, que não requerem verificação de permissão. A primeira rota lista organizações e a segunda traz detalhes de uma organização específica. São abordados detalhes como a definição dos tipos de requisição, os parâmetros necessários e a estrutura de retorno de dados. Também é discutida a importância de tipagem e organização dos dados retornados. Ao final, é feita uma demonstração prática das rotas desenvolvidas.
