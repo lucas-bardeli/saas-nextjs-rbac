@@ -141,3 +141,7 @@ Nesta aula, vamos abordar a autenticação com o GitHub em um projeto, seguindo 
 ### Criação de organização
 
 Neste trecho da aula, foi abordada a criação de uma nova rota para a aplicação, envolvendo a parte de CRUD (Create, Read, Update, Delete) e permissões. Foi criada a rota de criação de uma organização, com validação de dados utilizando o Zod, autenticação do usuário, verificação de duplicidade de domínio e associação do usuário como administrador da organização criada. Ao final, foi demonstrado o teste da rota no Swagger, mostrando a criação bem-sucedida da organização no banco de dados.
+
+### Obtendo Afiliação
+
+Neste trecho da aula, foi abordado a criação de rotas que exigem permissões de usuário. Foi explicado como determinar as permissões do usuário com base na role, utilizando o slug da organização ao invés do ID para facilitar a identificação na URL. Foi demonstrado o desenvolvimento de um método para obter informações de associação de um usuário com uma organização, considerando as permissões do usuário. Além disso, foi mostrado como retornar os dados da associação em uma rota específica.
