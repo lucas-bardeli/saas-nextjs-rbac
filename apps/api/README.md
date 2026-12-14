@@ -149,3 +149,11 @@ Neste trecho da aula, foi abordado a criação de rotas que exigem permissões d
 ### Listagem e detalhe da organização
 
 Nesta aula, são desenvolvidas as últimas duas rotas do projeto, que não requerem verificação de permissão. A primeira rota lista organizações e a segunda traz detalhes de uma organização específica. São abordados detalhes como a definição dos tipos de requisição, os parâmetros necessários e a estrutura de retorno de dados. Também é discutida a importância de tipagem e organização dos dados retornados. Ao final, é feita uma demonstração prática das rotas desenvolvidas.
+
+### Atualizar organização
+
+Nesta aula, foi abordada a criação da rota de atualização de uma organização, onde é necessário verificar as permissões do usuário. Foi explicado o uso do pacote de permissões criado anteriormente, a importância dos modelos de usuário e organização, e a definição das permissões de atualização. Também foi mostrado como verificar se o usuário tem permissão para atualizar a organização e realizar as devidas validações. Ao final, foi sugerida a abstração de código em uma função `getUserPermissions`.
+
+### Encerrar organização
+
+Nesta aula, foi criada a rota ShutdownOrganization, semelhante à rota Update, porém utilizando o método Delete. Foram feitas as devidas verificações de permissões e a rota foi testada no servidor. Durante a execução, houve um erro de leitura de propriedades undefined, que foi corrigido utilizando o método bind do JavaScript para manter a referência correta ao objeto. Após a correção, a rota foi testada novamente com sucesso, demonstrando a funcionalidade do Delete.
