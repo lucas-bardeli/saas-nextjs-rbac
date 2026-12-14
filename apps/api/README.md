@@ -106,6 +106,10 @@ Nesta aula, configuramos um banco de dados utilizando Prisma como ORM. Instalamo
 
 Nesta aula abordamos a criação de um seed para pré-popular um banco de dados com dados fictícios usando o Prisma Client e o Faker. É explicado a importância de ter dados pré-existentes para facilitar os testes das funcionalidades, especialmente as relacionadas às permissões. São criados usuários com diferentes roles, organizações e projetos de forma automatizada. O seed é executado e verificado no Prisma Studio para garantir que os dados foram inseridos corretamente.
 
+### Ajustes nos cascades do banco de dados
+
+Nesta aula, é abordada a configuração da parte de Cascading no banco de dados. São explicados os passos necessários para garantir a integridade referencial dos dados, como deletar convites, membros e projetos de uma organização quando ela for deletada. Também é mencionado o uso de cascata para deletar automaticamente registros relacionados, como convites, membros e projetos, ao deletar uma organização ou usuário. Além disso, é destacada a importância de rodar o comando de migrate após as alterações.
+
 ## Rotas da API
 
 ### Rota cadastro de usuário
