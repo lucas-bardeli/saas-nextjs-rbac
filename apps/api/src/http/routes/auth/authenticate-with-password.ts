@@ -10,7 +10,7 @@ export async function authenticateWithPassword(app: FastifyInstance) {
     "/sessions/password",
     {
       schema: {
-        tags: ["auth"],
+        tags: ["Auth"],
         summary: "Authenticate with e-mail and password",
         body: z.object({
           email: z.email(),

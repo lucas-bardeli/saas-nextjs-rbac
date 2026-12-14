@@ -161,3 +161,7 @@ Nesta aula, foi abordada a criação da rota de atualização de uma organizaç�
 ### Encerrar organização
 
 Nesta aula, foi criada a rota ShutdownOrganization, semelhante à rota Update, porém utilizando o método Delete. Foram feitas as devidas verificações de permissões e a rota foi testada no servidor. Durante a execução, houve um erro de leitura de propriedades undefined, que foi corrigido utilizando o método bind do JavaScript para manter a referência correta ao objeto. Após a correção, a rota foi testada novamente com sucesso, demonstrando a funcionalidade do Delete.
+
+### Transferir organização
+
+Nesta da aula, foi abordado o desenvolvimento da rota de transferência de propriedade de uma organização em uma aplicação. Foi explicado o uso do método patch para atualizar informações específicas, como o dono da organização. Também foi mostrado como verificar se o usuário para quem a organização será transferida é um membro válido, atualizando sua função para admin, e em seguida, atualizando a organização com o novo dono. Foi sugerido o uso de transações para garantir a consistência das operações.
