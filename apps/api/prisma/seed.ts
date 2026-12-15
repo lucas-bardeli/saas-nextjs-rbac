@@ -3,12 +3,7 @@ import { hash } from "bcryptjs";
 import { faker } from "@faker-js/faker";
 
 async function seed() {
-  await prisma.member.deleteMany();
-  await prisma.project.deleteMany();
-  await prisma.invite.deleteMany();
   await prisma.organization.deleteMany();
-  await prisma.token.deleteMany();
-  await prisma.account.deleteMany();
   await prisma.user.deleteMany();
 
   const passwordHash = await hash("12345678", 1);

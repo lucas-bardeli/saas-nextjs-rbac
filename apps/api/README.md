@@ -112,7 +112,9 @@ Nesta aula, é abordada a configuração da parte de Cascading no banco de dados
 
 ## Rotas da API
 
-### Rota cadastro de usuário
+### Usuários
+
+#### Rota cadastro de usuário
 
 Nesta aula, é abordado o processo de criação de conta de usuário em uma aplicação utilizando Prisma. São detalhados passos como a conexão com o Prisma Client, a verificação de dados do usuário, a utilização do bcrypt.js para fazer o hash das senhas, e a criação do usuário no banco de dados. Também é mencionada a importância de definir corretamente o número de rounds para o hash das senhas, visando a segurança da aplicação. Ao final, é destacada a importância de testar a rota de criação de conta e verificar os resultados no banco de dados.
 
@@ -120,48 +122,72 @@ Nesta aula, é abordado o processo de criação de conta de usuário em uma apli
 
 Neste trecho da aula, é abordada a implementação de uma funcionalidade em uma rota de criação de conta. Quando um usuário se cadastra com um e-mail de uma organização específica, ele é automaticamente associado a essa organização, se a opção correspondente estiver ativada. O instrutor demonstra como realizar essa associação verificando o domínio do e-mail do usuário e criando um relacionamento entre o usuário e a organização no banco de dados. Ao final, é feita uma demonstração prática dessa funcionalidade.
 
-### Autenticação via senha
+#### Autenticação via senha
 
 Nesta aula, é abordado o processo de autenticação com senha em uma aplicação, utilizando o Fastify. Mostrando como autenticar um usuário com senha ou GitHub, verificar as credenciais, gerar um token JWT e configurar o FastifyJWT.
 
-### Perfil do usuário logado
+#### Perfil do usuário logado
 
 Neste trecho, foi abordado o processo de documentação de rotas no Swagger, detalhando as respostas esperadas, como o status 201 e 400. Além disso, foi mencionada a criação de uma rota para retornar o perfil do usuário logado, utilizando autenticação via JWT e tipagem de resposta. A importância da seleção de dados relevantes para o front-end e a documentação detalhada para facilitar o desenvolvimento foram destacadas. A tipagem foi ressaltada como uma ferramenta útil na prevenção de erros.
 
-### Criando middleware de autenticação
+#### Criando middleware de autenticação
 
 Nesta aula, criamos um middleware de autenticação no Fastify para validar se o usuário está logado e obter informações do usuário. Foi explicado como adicionar lógica de autenticação em rotas, estendendo a interface FastifyRequest para incluir novos métodos. Foi destacada a importância do escopo no Fastify e como usar o FastifyPlugin para aplicar plugins em toda a aplicação. Com o middleware de autenticação configurado, podemos prosseguir com as demais rotas do projeto.
 
-### Troca de senha
+#### Troca de senha
 
 Nesta aula, foi desenvolvida a rota RequestPasswordRecover para permitir que usuários solicitem recuperação de senha. Foi explicado o processo de criação do token de recuperação e como realizar o reset da senha. A importância de manter a resposta da rota sempre como sucesso, independentemente da existência do usuário, foi destacada para proteger a privacidade dos dados. O instrutor demonstrou o funcionamento das rotas no Swagger, exemplificando o processo de recuperação e reset de senha.
 
-### Fluxo de OAuth com GitHub
+#### Fluxo de OAuth com GitHub
 
 Nesta aula, vamos abordar a autenticação com o GitHub em um projeto, seguindo o fluxo padrão do GitHub. Vamos criar um aplicativo de autorização no GitHub, obtendo o client ID e o redirect URI. Ao clicar em "Logar com GitHub" no front-end, o usuário será redirecionado para uma URL específica. O processo envolve trocar um código por um access token, permitindo acessar informações do usuário. Vamos construir essa funcionalidade, focando no processo do back-end.
 
 [Autorizar aplicativos OAuth - GitHub Docs](https://docs.github.com/pt/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps)
 
-### Criação de organização
+### Organizações
+
+#### Criação de organização
 
 Neste trecho da aula, foi abordada a criação de uma nova rota para a aplicação, envolvendo a parte de CRUD (Create, Read, Update, Delete) e permissões. Foi criada a rota de criação de uma organização, com validação de dados utilizando o Zod, autenticação do usuário, verificação de duplicidade de domínio e associação do usuário como administrador da organização criada. Ao final, foi demonstrado o teste da rota no Swagger, mostrando a criação bem-sucedida da organização no banco de dados.
 
-### Obtendo Afiliação
+#### Obtendo Afiliação
 
 Neste trecho da aula, foi abordado a criação de rotas que exigem permissões de usuário. Foi explicado como determinar as permissões do usuário com base na role, utilizando o slug da organização ao invés do ID para facilitar a identificação na URL. Foi demonstrado o desenvolvimento de um método para obter informações de associação de um usuário com uma organização, considerando as permissões do usuário. Além disso, foi mostrado como retornar os dados da associação em uma rota específica.
 
-### Listagem e detalhe da organização
+#### Listagem e detalhe da organização
 
 Nesta aula, são desenvolvidas as últimas duas rotas do projeto, que não requerem verificação de permissão. A primeira rota lista organizações e a segunda traz detalhes de uma organização específica. São abordados detalhes como a definição dos tipos de requisição, os parâmetros necessários e a estrutura de retorno de dados. Também é discutida a importância de tipagem e organização dos dados retornados. Ao final, é feita uma demonstração prática das rotas desenvolvidas.
 
-### Atualizar organização
+#### Atualizar organização
 
 Nesta aula, foi abordada a criação da rota de atualização de uma organização, onde é necessário verificar as permissões do usuário. Foi explicado o uso do pacote de permissões criado anteriormente, a importância dos modelos de usuário e organização, e a definição das permissões de atualização. Também foi mostrado como verificar se o usuário tem permissão para atualizar a organização e realizar as devidas validações. Ao final, foi sugerida a abstração de código em uma função `getUserPermissions`.
 
-### Encerrar organização
+#### Encerrar organização
 
 Nesta aula, foi criada a rota ShutdownOrganization, semelhante à rota Update, porém utilizando o método Delete. Foram feitas as devidas verificações de permissões e a rota foi testada no servidor. Durante a execução, houve um erro de leitura de propriedades undefined, que foi corrigido utilizando o método bind do JavaScript para manter a referência correta ao objeto. Após a correção, a rota foi testada novamente com sucesso, demonstrando a funcionalidade do Delete.
 
-### Transferir organização
+#### Transferir organização
 
 Nesta da aula, foi abordado o desenvolvimento da rota de transferência de propriedade de uma organização em uma aplicação. Foi explicado o uso do método patch para atualizar informações específicas, como o dono da organização. Também foi mostrado como verificar se o usuário para quem a organização será transferida é um membro válido, atualizando sua função para admin, e em seguida, atualizando a organização com o novo dono. Foi sugerido o uso de transações para garantir a consistência das operações.
+
+### Projetos
+
+#### Criação de projetos
+
+Nesta aula, criamos rotas relacionadas a projetos dentro de organizações. Utilizamos um prefixo na URL para identificar a organização em que queremos criar um projeto. Implementamos a lógica para verificar permissões do usuário antes de permitir a criação do projeto. Utilizamos o Prisma para criar o projeto com nome, descrição, organização e proprietário. Testamos a criação do projeto com sucesso.
+
+#### Remover projeto
+
+Nesta aula, foi abordado o processo de exclusão de um projeto. Foi explicado o uso do método delete, a necessidade do projectId para identificar o projeto a ser excluído e a resposta esperada, um status 204. Foi destacada a importância de verificar as permissões do usuário antes de excluir o projeto, garantindo que ele seja o proprietário. Foi mencionada a criação de um modelo de projeto e a necessidade de realizar um parse antes de verificar as permissões. O instrutor ressaltou a importância de testar as rotas manualmente e a possibilidade de implementar testes automatizados no futuro.
+
+#### Detalhes do projeto
+
+Vamos criar a rota getProject para retornar detalhes de um único projeto. Utilizaremos o slug do projeto em vez do id, visando uma URL mais amigável. Faremos a busca no banco de dados com Prisma e definiremos os campos a serem retornados. Tiparemos a resposta e tratamos o caso de projeto não encontrado. Com isso, finalizamos mais uma rota na aplicação.
+
+#### Listagem de projetos
+
+Neste trecho, foi feita a listagem de projetos em uma aplicação. Foram feitas correções na rota, adicionado um parâmetro de organização, ordenação dos projetos por data de criação e tipagem da resposta. Também foi feita a verificação de permissão e ajustes no retorno da listagem. Ao final, foi testada a rota no Swagger e a listagem de projetos foi exibida corretamente.
+
+#### Atualizar projeto
+
+Vamos atualizar um projeto usando a rota "delete project" para agilizar, verificando permissões antes de atualizar. Se tudo correr bem, teremos um retorno 204 vazio. A rota "update project" permitirá atualizar nome e descrição do projeto, finalizando mais uma etapa da aplicação.
