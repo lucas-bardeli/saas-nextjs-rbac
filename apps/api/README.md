@@ -191,3 +191,17 @@ Neste trecho, foi feita a listagem de projetos em uma aplicação. Foram feitas 
 #### Atualizar projeto
 
 Vamos atualizar um projeto usando a rota "delete project" para agilizar, verificando permissões antes de atualizar. Se tudo correr bem, teremos um retorno 204 vazio. A rota "update project" permitirá atualizar nome e descrição do projeto, finalizando mais uma etapa da aplicação.
+
+### Membros
+
+#### Membros da organização
+
+Nesta aula, foi desenvolvida uma rota para obter membros de uma organização. Foram feitas consultas ao banco de dados para obter informações dos usuários e membros, organizando os dados de forma mais clara. Foi explicado o processo de mapeamento dos dados e a estrutura do array resultante. Além disso, houve uma correção de um erro na rota de atualização de projetos. Ao final, a rota de listagem de membros foi testada e verificada.
+
+### Atualizar membro
+
+Nesta aula, foi criada uma rota para atualizar um membro, permitindo ao admin alterar a role do membro. A rota foi baseada na rota GetMembers e recebe o MemberId e a role no body. A resposta da rota é 204. A atualização só é permitida para membros da mesma organização, verificando o OrganizationId. A rota foi cadastrada como UpdateMember.
+
+### Remover membro
+
+Vamos criar a função removeMember para deletar um membro da organização. Optei por "remove" em vez de "delete" para ser mais claro. A ideia é apenas remover o membro, não deletá-lo completamente. A rota de remoção está pronta, basta fazer um delete no data. A API está bem organizada e documentada. No front-end, faremos testes para garantir que tudo funcione corretamente.
