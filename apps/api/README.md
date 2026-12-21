@@ -198,10 +198,40 @@ Vamos atualizar um projeto usando a rota "delete project" para agilizar, verific
 
 Nesta aula, foi desenvolvida uma rota para obter membros de uma organização. Foram feitas consultas ao banco de dados para obter informações dos usuários e membros, organizando os dados de forma mais clara. Foi explicado o processo de mapeamento dos dados e a estrutura do array resultante. Além disso, houve uma correção de um erro na rota de atualização de projetos. Ao final, a rota de listagem de membros foi testada e verificada.
 
-### Atualizar membro
+#### Atualizar membro
 
 Nesta aula, foi criada uma rota para atualizar um membro, permitindo ao admin alterar a role do membro. A rota foi baseada na rota GetMembers e recebe o MemberId e a role no body. A resposta da rota é 204. A atualização só é permitida para membros da mesma organização, verificando o OrganizationId. A rota foi cadastrada como UpdateMember.
 
-### Remover membro
+#### Remover membro
 
 Vamos criar a função removeMember para deletar um membro da organização. Optei por "remove" em vez de "delete" para ser mais claro. A ideia é apenas remover o membro, não deletá-lo completamente. A rota de remoção está pronta, basta fazer um delete no data. A API está bem organizada e documentada. No front-end, faremos testes para garantir que tudo funcione corretamente.
+
+### Convites
+
+#### Criação de convites
+
+Nesta aula, abordo a implementação da entidade de convites em uma aplicação SaaS. Exploro a lógica por trás dos convites, incluindo a possibilidade de convidar usuários já existentes ou novos. Destaco a importância de lidar com diferentes cenários, como usuários logados com e-mails diferentes. Demonstro a criação de convites no back-end, verificando regras como a associação automática de usuários por domínio de e-mail e a prevenção de convites duplicados. Ao final, realizo testes na API para garantir o funcionamento correto.
+
+#### Detalhes do convite
+
+Nesta aula, foi desenvolvida uma rota para obter detalhes de um convite específico. A rota `getInvite` foi criada para trazer informações como ID do convite, nome, email, cargo, data de criação, autor e organização. A rota não requer verificação de permissões, pois é acessível mesmo para usuários não logados. Os dados da organização estão contidos na chave estrangeira do convite. Ao final, a rota retorna os detalhes do convite ou uma mensagem de erro se o convite não for encontrado.
+
+#### Listagem de convites
+
+Nesta aula, criamos a rota `getInvites` para retornar todos os convites de uma organização. Definimos os campos a serem retornados, ordenamos por data de criação e selecionamos id, email, role, createdAt e autor. Tipamos a resposta como um array de objetos com os campos mencionados. A rota foi finalizada e está pronta para ser utilizada na aplicação.
+
+#### Aceitar convite
+
+Nesta aula, foi abordado o desenvolvimento de uma rota para aceitar convites de usuários. Foi explicado o processo de autenticação do usuário, verificação do convite recebido e associação do usuário a uma organização. Também foi mencionada a utilização de transações no Prisma para garantir a integridade dos dados. Ao final, é retornado um status 204 para indicar o sucesso da operação. O código foi detalhado passo a passo, mostrando a lógica por trás da implementação.
+
+#### Rejeitar convite
+
+Nesta aula, foi criada uma rota para rejeitar um convite de usuário, semelhante à rota de aceitar convites. São feitas verificações para garantir a existência do convite e do usuário, além de conferir se o convite pertence ao usuário correto. Ao final, é chamado o comando para deletar o convite. A rota é considerada simples de ser implementada, finalizando mais uma etapa do desenvolvimento da aplicação.
+
+#### Deletar convite
+
+Nesta aula, expliquei como criar uma rota para revogar um convite em uma aplicação. A revogação de convite é diferente da rejeição, pois é feita pelo administrador. Para revogar um convite, é necessário utilizar a rota "revoke invite" e fornecer o ID do convite a ser removido. Após a verificação da permissão do usuário e da existência do convite, é feita a exclusão do convite. É importante garantir que o usuário só possa excluir convites da sua própria organização.
+
+#### Convites pendentes
+
+Nesta aula, vamos criar a rota para listar os convites pendentes de um usuário.
