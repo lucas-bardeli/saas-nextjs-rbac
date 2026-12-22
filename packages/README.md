@@ -1,62 +1,46 @@
 # Pacotes compartilhados
 
-Os diretórios em `packages/` contêm código reutilizável pelas aplicações do monorepo. Atualmente, o pacote implementado é `@saas/auth`, responsável pelas regras de autorização.
+Os diretórios em `packages/` contêm bibliotecas reutilizáveis pelas aplicações do monorepo. Atualmente, há dois pacotes funcionais: `@saas/auth` e `@saas/env`.
 
 ## `@saas/auth`
 
-O pacote centraliza as roles, os tipos de recurso (subjects), os modelos validados com Zod e as regras CASL. A API consome o pacote por meio da dependência `workspace:*`, e outras aplicações poderão reutilizar as mesmas regras.
+Centraliza os tipos de role, os subjects e as regras de autorização usando CASL e Zod. A API o consome como dependência `workspace:*`; ele também pode ser usado por um frontend para apresentar a interface adequada, sem substituir a autorização obrigatória no backend.
 
-### Como as permissões estão organizadas
+- `src/roles.ts`: roles `ADMIN`, `MEMBER` e `BILLING`.
+- `src/subjects/`: ações e recursos aceitos pela ability, incluindo organização, projeto, usuário, convite e faturamento.
+- `src/models/`: schemas Zod dos dados usados nas verificações de permissão.
+- `src/permissions.ts`: regras associadas a cada role.
+- `src/index.ts`: exports públicos e `defineAbilityFor(user)`, que cria uma ability e identifica os recursos pelo `__typename`.
 
-- `src/roles.ts` define as roles aceitas: `ADMIN`, `MEMBER` e `BILLING`.
-- `src/subjects/` define as ações e os recursos que podem ser verificados, como `Project`, `Organization`, `User`, `Invite` e `Billing`.
-- `src/models/` valida os dados usados nas regras, incluindo usuário, projeto e organização.
-- `src/permissions.ts` associa uma função de permissões a cada role. As regras podem depender do usuário e dos atributos do recurso.
-- `src/index.ts` monta a ability com `defineAbilityFor(user)`, usando o `__typename` para reconhecer o tipo de um recurso. Também exporta tipos e schemas de modelos para os consumidores.
-
-CASL oferece uma forma comum de declarar permissões (`can` e `cannot`) e consultá-las com `ability.can(...)`. As regras são negadas por padrão quando nenhuma permissão corresponde. No estado atual, por exemplo, `MEMBER` pode consultar e criar projetos, mas só pode atualizar ou excluir projetos cujo `ownerId` corresponda ao seu próprio ID. `ADMIN` tem permissões amplas, com exceções e condições para operações em organizações; `BILLING` pode gerenciar recursos de cobrança.
-
-Exemplo de uso na API:
+Exemplo:
 
 ```ts
-import { defineAbilityFor, projectSchema } from "@saas/auth";
+import { defineAbilityFor, organizationSchema } from "@saas/auth";
 
-const ability = defineAbilityFor({ id: "user-id", role: "MEMBER" });
-const project = projectSchema.parse({
-  id: "project-id",
-  ownerId: "user-id",
+const user = { id: "user-id", role: "ADMIN" } as const;
+const organization = organizationSchema.parse({
+  id: "organization-id",
+  ownerId: user.id,
 });
+const ability = defineAbilityFor(user);
 
-console.log(ability.can("delete", project));
+if (ability.cannot("update", organization)) {
+  throw new Error("Acesso negado");
+}
 ```
 
-O pacote define autorização, não autenticação: o consumidor precisa obter e validar a identidade do usuário antes de chamar `defineAbilityFor`. A decisão deve ser aplicada no backend; verificações na interface servem apenas para adaptar a experiência do usuário.
+Regras atuais, em resumo:
 
-### Tenancy e escopo atual
+- `ADMIN` pode gerenciar recursos em geral, mas a atualização e a transferência de propriedade de uma organização dependem de `ownerId` corresponder ao usuário.
+- `MEMBER` pode consultar usuários, consultar e criar projetos e atualizar/excluir somente projetos de que é proprietário.
+- `BILLING` pode gerenciar recursos de faturamento.
 
-Single-tenant normalmente dedica uma instância a um cliente; multi-tenant atende diferentes organizações na mesma aplicação e precisa separar corretamente os dados e operações por organização. Isso não depende de usar subdomínios diferentes nem exige, por si só, um banco de dados por organização.
+A role é obtida da associação do usuário com a organização na API. Ser `ADMIN` de uma associação não significa, por si só, ser o proprietário da organização.
 
-O projeto está sendo preparado para um SaaS multi-tenant, mas ainda não implementa autenticação, persistência de organizações, associação de usuários a organizações nem isolamento completo dos dados. Existem modelos e regras de autorização para alguns recursos; isso, sozinho, não constitui uma implementação completa de multi-tenancy.
+## `@saas/env`
 
-Como direção de modelagem para uma etapa futura, a role pode pertencer à associação do usuário com a organização, em vez de ser uma propriedade global do usuário:
+Centraliza a validação das variáveis de ambiente com Zod. No estado atual, a configuração contém variáveis de servidor usadas pela API, incluindo banco de dados, JWT e OAuth. **Não importe esse pacote em código frontend executado no navegador**, pois ele não é um contrato público de configuração.
 
-```mermaid
-flowchart
-    Users[Users] --- Membership[Membership]
-    Organizations[Organizations] --- Membership
-    Membership --- MembershipInfo["userId<br/>organizationId<br/>role"]
-```
+## Diretrizes para novos pacotes
 
-Esse diagrama é conceitual e ainda não corresponde a tabelas ou relações implementadas no projeto. A decisão sobre roles configuráveis e seu armazenamento será documentada quando a persistência for adicionada.
-
-### Executar a demonstração
-
-Na raiz do repositório, execute:
-
-```bash
-pnpm --filter @saas/api dev
-```
-
-O script `dev` da API usa `tsx watch` para executar `apps/api/src/index.ts`, que importa `@saas/auth` e imprime os resultados de algumas verificações de permissão.
-
-As configurações de lint, formatação e TypeScript usadas pelos pacotes estão descritas em [`../config/README.md`](../config/README.md).
+Coloque em `packages/` código que precise ser compartilhado entre a API e outras aplicações — por exemplo, schemas de entrada/saída ou tipos públicos. Mantenha segredos e acesso a recursos de servidor fora dos contratos enviados ao cliente. Consulte [`../config/README.md`](../config/README.md) para as configurações compartilhadas de TypeScript, ESLint e Prettier.

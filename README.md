@@ -1,32 +1,47 @@
 # 🛡️ SaaS com Next.js e RBAC
 
-Este repositório está construindo, passo a passo, a base de um SaaS com controle de acesso. No momento, o foco está em um monorepo pnpm, uma API Node de demonstração e um pacote compartilhado para definir e avaliar permissões. A aplicação Next.js, persistência de dados e funcionalidades completas de organizações ainda serão adicionadas.
+Monorepo de uma aplicação SaaS multi-tenant com controle de acesso baseado em roles (RBAC). Atualmente, o workspace contém a API Fastify, uma biblioteca compartilhável de autorização e configurações comuns. O frontend ainda será criado.
 
-## Estrutura atual
+## Workspaces
 
-- `apps/api`: aplicação Node de demonstração. O comando `dev` executa `src/index.ts` com `tsx watch`.
-- `packages/auth`: biblioteca compartilhável de autorização, com roles, subjects, modelos e regras CASL validadas com Zod.
-- `config/`: configurações compartilhadas de Prettier, ESLint e TypeScript.
+- [`apps/`](./apps/README.md): aplicações do produto. Hoje contém a API; o README também registra as convenções de integração com o frontend futuro.
+- [`apps/api/`](./apps/api/README.md): API REST, autenticação, organizações, projetos, membros, convites e faturamento.
+- [`packages/`](./packages/README.md): bibliotecas compartilhadas, incluindo `@saas/auth` e `@saas/env`.
+- [`config/`](./config/README.md): configurações compartilhadas de TypeScript, ESLint e Prettier.
 
-O pacote `@saas/auth` é uma dependência de workspace da API. Assim, as regras de autorização podem ser reutilizadas por diferentes aplicações do monorepo, mantendo a decisão de acesso no código compartilhado.
+O código e os contratos realmente compartilhados entre aplicações devem ficar em `packages/`, não dentro de uma aplicação específica. A API continua sendo responsável por autenticar requisições e aplicar as permissões no servidor.
 
-## Conceitos do projeto
+## Requisitos
 
-SaaS é um software oferecido como serviço. Em uma aplicação multi-tenant, diferentes organizações usam a mesma aplicação e infraestrutura, e cada operação deve respeitar o tenant ativo. Isso não exige subdomínios ou bancos separados por organização. Já em um modelo single-tenant, cada cliente tem uma instância dedicada.
+- Node.js `>=24`
+- pnpm `11.25.0` (versão declarada em `package.json`)
+- Docker, para executar o PostgreSQL local definido em `docker-compose.yaml`
 
-RBAC (Role-Based Access Control) organiza permissões por cargos, como `ADMIN`, `MEMBER` e `BILLING`. O projeto usa CASL para expressar essas regras, inclusive condições por recurso, como permitir que um membro atualize apenas projetos dos quais é proprietário. A verificação de autorização deve ser aplicada no backend; ocultar uma ação na interface não substitui essa validação.
+## Começar
 
-Embora o pacote já modele organizações e regras condicionais, a separação completa de tenants, autenticação e armazenamento ainda não está implementada.
+Na raiz do repositório:
 
-## Requisitos e comandos
-
-O `package.json` da raiz declara Node.js `>=24` e pnpm `11.25.0`.
-
-```bash
+```powershell
 pnpm install
+docker compose up -d pg
+```
+
+Crie um `.env` na raiz com as variáveis exigidas pela API: `DATABASE_URL`, `JWT_SECRET`, `GITHUB_OAUTH_CLIENT_ID`, `GITHUB_OAUTH_CLIENT_SECRET` e `GITHUB_OAUTH_CLIENT_REDIRECT_URI`. `SERVER_PORT` é opcional e assume `3333`. Não coloque credenciais reais no controle de versão.
+
+Configure o banco local indicado pelo Compose na `DATABASE_URL`, depois aplique as migrations e carregue os dados de demonstração:
+
+```powershell
+pnpm --filter @saas/api db:migrate
+pnpm --filter @saas/api db:seed
 pnpm --filter @saas/api dev
 ```
 
-Os comandos `build`, `lint` e `check-types` da raiz delegam tarefas ao Turborepo. Cada pacote precisa declarar a tarefa correspondente para que ela seja executada; consulte os scripts nos `package.json` dos workspaces.
+O seed remove os registros existentes de organizações e usuários antes de criar os dados de demonstração. Use-o somente em um banco de desenvolvimento. A documentação interativa da API fica em <http://localhost:3333/docs>.
 
-Mais detalhes sobre as configurações compartilhadas estão em [`config/README.md`](./config/README.md), e sobre autorização em [`packages/README.md`](./packages/README.md).
+## Scripts da raiz
+
+- `pnpm dev`: executa as tarefas `dev` do Turborepo.
+- `pnpm build`, `pnpm lint` e `pnpm check-types`: delegam as tarefas correspondentes ao Turborepo e aos workspaces que as declaram.
+- `pnpm format:api`, `pnpm format:packages`, `pnpm format:config` e `pnpm format:all`: executam o Prettier nas áreas indicadas.
+
+Consulte os scripts de cada workspace: as tarefas de build, lint e verificação de tipos só são executadas onde estiverem configuradas.
