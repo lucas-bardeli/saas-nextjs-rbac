@@ -7,7 +7,7 @@
     "lint": "turbo run lint",
     "check-types": "turbo run check-types",
     "format:api": "pnpm --filter @saas/prettier exec prettier --write ../../apps/api",
-    "format:web": "pnpm --filter @saas/prettier exec prettier --write ../../apps/web",
+    "format:web": "pnpm --filter @saas/prettier exec prettier --write ../../apps/web --ignore-path .prettierignore",
     "format:packages": "pnpm --filter @saas/prettier exec prettier --write ../../packages",
     "format:config": "pnpm --filter @saas/prettier exec prettier --write ../../config",
     "format:all": "pnpm --filter @saas/prettier exec prettier --write ../../apps ../../packages ../../config"
