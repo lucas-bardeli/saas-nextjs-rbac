@@ -17,3 +17,11 @@ Neste trecho da aula, focamos na criação da parte de autenticação da aplica�
 ### Cadastro e recuperação
 
 O resumo da aula aborda a criação de páginas de cadastro e recuperação de senha em uma aplicação, com destaque para a página de cadastro (signup) que inclui campos como nome de usuário e confirmação de senha. Além disso, são feitas modificações nos botões e links para melhorar a experiência do usuário. Por fim, é mencionada a criação da página de recuperação de senha (forgot password) com um campo de e-mail e a navegação entre as páginas de forma fluída.
+
+## Utilizando Server Actions
+
+Neste projeto, exploramos o uso de Server Actions no React, integrados a frameworks como Next.js e Astro. Server Actions permitem executar ações do lado do servidor em resposta a interações do usuário, sem enviar todo o código JavaScript para o cliente. Cada Server Action se torna uma rota HTTP, permitindo operações sensíveis, como acesso a banco de dados. No entanto, é importante manter a reatividade do React e separar back-end e front-end para facilitar manutenção e testes. Server Actions não substituem conceitos tradicionais do React.
+
+### Setup do cliente HTTP (ky)
+
+Neste trecho da aula, foi abordado o processo de envio de dados de um formulário para uma API utilizando a fetch API nativa do JavaScript. Foi discutido o uso do Axios em comparação com a fetch API, destacando as vantagens e desvantagens de cada uma. Foi apresentado o projeto KY, que permite utilizar funcionalidades do Axios com a fetch API. Também foi demonstrado como criar uma instância da API, fazer uma requisição POST e tratar os dados de resposta. Ao final, foi mostrado como organizar as requisições HTTP em arquivos separados para manter a estrutura do projeto mais organizada.
