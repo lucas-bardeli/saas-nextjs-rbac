@@ -25,3 +25,11 @@ Neste projeto, exploramos o uso de Server Actions no React, integrados a framewo
 ### Setup do cliente HTTP (ky)
 
 Neste trecho da aula, foi abordado o processo de envio de dados de um formulário para uma API utilizando a fetch API nativa do JavaScript. Foi discutido o uso do Axios em comparação com a fetch API, destacando as vantagens e desvantagens de cada uma. Foi apresentado o projeto KY, que permite utilizar funcionalidades do Axios com a fetch API. Também foi demonstrado como criar uma instância da API, fazer uma requisição POST e tratar os dados de resposta. Ao final, foi mostrado como organizar as requisições HTTP em arquivos separados para manter a estrutura do projeto mais organizada.
+
+### Usando o hook useActionState
+
+Nesta aula, foi apresentado o hook do React chamado `useActionState`, que permite retornar informações de uma Action para exibição na página. Foi explicado como monitorar a execução de uma Action em tempo real, mostrando o resultado e possíveis mensagens de erro. Foi destacada a importância de usar um client-component para lidar com ações assíncronas. Foi demonstrado o uso do hook `useActionState` para atualizar o estado da interface com base no resultado de uma form action.
+
+### Estados de erro do formulário
+
+Nesta aula, foi abordada a padronização e implementação de mensagens de erro e validação na parte de autenticação. Foi utilizado o Zod para validação dos dados, criando um esquema de validação para email e senha. As mensagens de erro foram tratadas manualmente, exibindo-as na interface do usuário. Também foi tratado o retorno de erros da API, exibindo mensagens personalizadas de acordo com o tipo de erro. Por fim, foi implementado um alerta para exibir mensagens de erro ao usuário.
