@@ -33,3 +33,11 @@ Nesta aula, foi apresentado o hook do React chamado `useActionState`, que permit
 ### Estados de erro do formulário
 
 Nesta aula, foi abordada a padronização e implementação de mensagens de erro e validação na parte de autenticação. Foi utilizado o Zod para validação dos dados, criando um esquema de validação para email e senha. As mensagens de erro foram tratadas manualmente, exibindo-as na interface do usuário. Também foi tratado o retorno de erros da API, exibindo mensagens personalizadas de acordo com o tipo de erro. Por fim, foi implementado um alerta para exibir mensagens de erro ao usuário.
+
+### Evitando reset do formulário
+
+O React 19 introduziu o reset automático de formulários ao enviar, o que pode causar perda de dados. Uma solução é controlar o estado do formulário diretamente no componente, evitando o uso de useActionState. O uso de useTransition pode substituir a manipulação manual de isLoading. A função requestFormReset do React DOM pode ser usada para resetar manualmente um formulário. A transição para essas novas práticas pode gerar dúvidas, mas o código resultante é mais claro e evita o reset automático.
+
+### Criando hook useFormState
+
+Neste trecho, discutimos a criação de um hook personalizado para formulários no React, chamado de `useFormState`. Exploramos a importância de evitar conflitos com hooks existentes, como `useFormState` do React. Detalhamos a estrutura do novo hook, que recebe uma ação e um estado inicial, e destacamos a necessidade de manter a consistência entre o estado inicial e o retorno da promise. Demonstramos a implementação do hook, a importância de manter a ordem dos parâmetros e a utilização do `as const` para garantir a tipagem correta do retorno. Ao final, testamos o novo hook com sucesso.
