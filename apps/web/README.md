@@ -41,3 +41,7 @@ O React 19 introduziu o reset automático de formulários ao enviar, o que pode 
 ### Criando hook useFormState
 
 Neste trecho, discutimos a criação de um hook personalizado para formulários no React, chamado de `useFormState`. Exploramos a importância de evitar conflitos com hooks existentes, como `useFormState` do React. Detalhamos a estrutura do novo hook, que recebe uma ação e um estado inicial, e destacamos a necessidade de manter a consistência entre o estado inicial e o retorno da promise. Demonstramos a implementação do hook, a importância de manter a ordem dos parâmetros e a utilização do `as const` para garantir a tipagem correta do retorno. Ao final, testamos o novo hook com sucesso.
+
+## Realizando login do usuário
+
+Neste trecho da aula, foi abordado o processo de autenticação em uma aplicação utilizando cookies no Next.js. Foi explicado como salvar um token no cookie, a importância de redirecionar o usuário após o login e como verificar se o usuário já está autenticado para evitar acesso a determinadas páginas. Também foi mencionado o uso de funções como `redirect` e `useRouter` para redirecionamento de páginas. O instrutor demonstrou a resolução de problemas em tempo real, mostrando a lógica por trás das ações realizadas.
