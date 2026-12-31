@@ -45,3 +45,7 @@ Neste trecho, discutimos a criação de um hook personalizado para formulários 
 ## Realizando login do usuário
 
 Neste trecho da aula, foi abordado o processo de autenticação em uma aplicação utilizando cookies no Next.js. Foi explicado como salvar um token no cookie, a importância de redirecionar o usuário após o login e como verificar se o usuário já está autenticado para evitar acesso a determinadas páginas. Também foi mencionado o uso de funções como `redirect` e `useRouter` para redirecionamento de páginas. O instrutor demonstrou a resolução de problemas em tempo real, mostrando a lógica por trás das ações realizadas.
+
+## Autenticação via GitHub
+
+Nesta aula, abordamos a implementação do login com o GitHub, tanto no cadastro quanto no login. Foi criada uma função `signInWithGitHub` para lidar com a autenticação, utilizando as credenciais do GitHub do arquivo `.env`. Foi explicado o processo de redirecionamento para a autenticação no GitHub e a troca do código por um token de acesso. Também foi demonstrado como lidar com a resposta do GitHub no back-end e salvar o token nos cookies para redirecionar o usuário de volta à aplicação.
